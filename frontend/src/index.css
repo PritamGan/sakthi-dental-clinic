@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+/*
+  Dark mode is class based: every `dark:` class applies when <html> has the
+  class "dark". The button in the navbar toggles that class (see lib/useTheme.js).
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand tokens: lavender primary, soft pink accent, deep violet for night surfaces */
+@theme {
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', ui-sans-serif,
+    system-ui, sans-serif;
+
+  --color-brand-50: #f6f4fd;
+  --color-brand-100: #ede9fa;
+  --color-brand-200: #dcd4f3;
+  --color-brand-300: #c3b2e8;
+  --color-brand-400: #a48bda;
+  --color-brand-500: #8b6bc9;
+  --color-brand-600: #7356b3;
+  --color-brand-700: #5f459a;
+  --color-brand-800: #4c377e;
+  --color-brand-900: #3b2a62;
+  --color-brand-950: #221740;
+
+  --color-accent-50: #fff1f6;
+  --color-accent-100: #ffe1ec;
+  --color-accent-200: #ffc7db;
+  --color-accent-300: #ff9fc2;
+  --color-accent-400: #ff6fa4;
+  --color-accent-500: #f5498a;
+  --color-accent-600: #db2d73;
+  --color-accent-700: #b52060;
+  --color-accent-800: #951c51;
+  --color-accent-900: #7a1a45;
+  --color-accent-950: #43001f;
+
+  --color-night-700: #2a2447;
+  --color-night-800: #1c1836;
+  --color-night-900: #15122a;
+  --color-night-950: #0f0d1d;
+
+  --shadow-soft: 0 24px 60px -24px rgb(59 42 98 / 0.28);
+  --shadow-card: 0 1px 2px 0 rgb(59 42 98 / 0.05), 0 10px 30px -14px rgb(59 42 98 / 0.18);
+
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* Semantic colours that flip between light and dark theme */
+:root {
+  --surface: #ffffff;
+  --surface-alt: #f8f7fc;
+  --surface-soft: #f1eefb;
+  --ink: #1f1b2e;
+  --ink-muted: #5d5873;
+  --line: #e7e4f0;
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #0f0d1d;
+  --surface-alt: #15122a;
+  --surface-soft: #1c1836;
+  --ink: #ece9f7;
+  --ink-muted: #a8a2c4;
+  --line: #2a2447;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-soft: var(--surface-soft);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Scroll-reveal animation (toggled by components/ui/Reveal.jsx) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Shared form controls (used by components/forms/Field.jsx) */
+  .field-input {
+    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink shadow-xs transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20 focus:outline-none dark:border-night-700 dark:bg-night-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-brand-400 dark:focus:ring-brand-400/20;
+  }
+  .field-input--error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/20 dark:border-red-500/70 dark:focus:border-red-500 dark:focus:ring-red-500/20;
+  }
+}
